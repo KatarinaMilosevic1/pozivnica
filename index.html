@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Катарина и Бранко — 30. август 2026.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f0ead8;
+    --cream-dark:#e8e0c8;
+    --ink:#2c2416;
+    --ink-soft:#5a4e3a;
+    --ink-faint:#8a7a60;
+    --gold:#b8924f;
+    --gold-light:#dcc18a;
+    --gold-deep:#7a5b28;
+    --font-script:'Great Vibes', cursive;
+    --font-serif:'Cormorant Garamond', serif;
+    --font-sans:'Montserrat', sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html, body{
+    min-height:100%;
+    background:var(--cream);
+  }
+
+  body{
+    font-family:var(--font-serif);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 16px;
+    min-height:100vh;
+  }
+
+  #stage{
+    position:relative;
+    width:min(96vw, 480px);
+    min-height:520px;
+    display:grid;
+    place-items:center;
+  }
+
+  #stage > *{ grid-area:1/1; width:100%; }
+
+  .env-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:22px;
+    cursor:pointer;
+    transition:opacity .5s, transform .5s;
+  }
+
+  .env-box{
+    position:relative;
+    width:min(86vw, 380px);
+    height:260px;
+    background:linear-gradient(160deg, #5a4e3a 0%, #2c2416 100%);
+    box-shadow:0 28px 56px rgba(44,36,22,.45), 0 6px 14px rgba(44,36,22,.3);
+  }
+
+  .env-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:56%;
+    background:linear-gradient(160deg, #6e6048 0%, #2c2416 100%);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center;
+    transition:transform .7s cubic-bezier(.4,0,.2,1), opacity .5s;
+  }
+
+  .env-seal{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:72px; height:72px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #f0ead8, #c8b898 55%, #9a8460);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.4), inset 0 2px 4px rgba(255,255,255,.5);
+    z-index:2;
+    animation:glow 2.8s ease-in-out infinite;
+    transition:opacity .4s, transform .4s;
+  }
+
+  .env-seal::after{
+    content:'';
+    position:absolute;
+    inset:5px;
+    border-radius:50%;
+    border:1px solid rgba(44,36,22,.25);
+    pointer-events:none;
+  }
+
+  .env-seal span{
+    font-family:var(--font-script);
+    font-size:1.05rem;
+    color:#2c2416;
+    white-space:nowrap;
+    line-height:1;
+    position:relative;
+    z-index:1;
+  }
+
+  @keyframes glow{
+    0%,100%{ box-shadow:0 4px 12px rgba(0,0,0,.4), inset 0 2px 4px rgba(255,255,255,.5); }
+    50%{ box-shadow:0 4px 20px rgba(200,184,152,.6), inset 0 2px 4px rgba(255,255,255,.5); }
+  }
+
+  .env-hint{
+    font-family:var(--font-sans);
+    font-size:.65rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    opacity:.75;
+    transition:opacity .4s;
+  }
+
+  .card{
+    position:relative;
+    background:var(--cream);
+    border:1px solid var(--gold-light);
+    box-shadow:0 32px 64px rgba(44,36,22,.22), 0 6px 18px rgba(44,36,22,.14);
+    padding:46px 34px 36px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0;
+    opacity:0;
+    transform:translateY(50px) scale(.93);
+    pointer-events:none;
+    transition:opacity .8s ease .2s, transform .9s cubic-bezier(.2,.8,.2,1) .2s;
+  }
+
+  .card::before, .card::after,
+  .card .corner-br, .card .corner-bl{
+    content:'';
+    position:absolute;
+    width:18px; height:18px;
+    pointer-events:none;
+  }
+  .card::before{ top:10px; left:10px; border-top:1.5px solid var(--gold); border-left:1.5px solid var(--gold); }
+  .card::after{  top:10px; right:10px; border-top:1.5px solid var(--gold); border-right:1.5px solid var(--gold); }
+  .card .corner-bl{ bottom:10px; left:10px; border-bottom:1.5px solid var(--gold); border-left:1.5px solid var(--gold); }
+  .card .corner-br{ bottom:10px; right:10px; border-bottom:1.5px solid var(--gold); border-right:1.5px solid var(--gold); }
+
+  .leaves{ margin-bottom:22px; }
+
+  .eyebrow{
+    font-family:var(--font-sans);
+    font-size:.62rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    text-align:center;
+    margin-bottom:18px;
+  }
+
+  .names{
+    font-family:var(--font-script);
+    font-size:clamp(3rem,11vw,4rem);
+    color:var(--ink);
+    text-align:center;
+    line-height:1;
+    margin-bottom:14px;
+  }
+
+  .date{
+    font-family:var(--font-serif);
+    font-size:1.35rem;
+    letter-spacing:.25em;
+    color:var(--gold-deep);
+    text-align:center;
+    margin-bottom:32px;
+  }
+
+  .icons-section{
+    width:100%;
+    margin-bottom:0;
+  }
+
+  .icons-row{
+    display:flex;
+    justify-content:space-around;
+    align-items:flex-end;
+    margin-bottom:0px;
+  }
+
+  .icon-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:30%;
+  }
+
+  .icon-item svg{
+    width:clamp(56px,16vw,72px);
+    height:clamp(56px,16vw,72px);
+  }
+
+  .wave-wrap{ width:100%; margin-bottom:6px; }
+  .wave-wrap svg{ width:100%; display:block; overflow:visible; }
+
+  .events-row{
+    display:flex;
+    justify-content:space-around;
+    width:100%;
+    margin-bottom:22px;
+  }
+
+  .event-col{
+    width:30%;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+  }
+
+  .event-time{
+    font-family:var(--font-sans);
+    font-size:.62rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    color:var(--gold-deep);
+  }
+
+  .event-desc{
+    font-family:var(--font-serif);
+    font-size:.82rem;
+    line-height:1.45;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  .event-col .map-link{
+    font-family:var(--font-serif);
+    font-size:.7rem;
+    font-style:italic;
+    letter-spacing:.02em;
+    color:var(--gold-deep);
+    text-decoration:none;
+    display:block;
+    margin-top:2px;
+    line-height:1.2;
+    white-space:nowrap;
+    transition:color .2s;
+  }
+
+  .event-col .map-link:hover{ color:var(--ink); }
+
+  .divider{
+    width:min(80%,280px);
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+    margin-bottom:22px;
+    position:relative;
+  }
+
+  .divider::after{
+    content:'';
+    position:absolute;
+    top:50%; left:50%;
+    width:6px; height:6px;
+    background:var(--gold);
+    transform:translate(-50%,-50%) rotate(45deg);
+  }
+
+  .families-label{
+    font-family:var(--font-sans);
+    font-size:.58rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    text-align:center;
+    margin-bottom:6px;
+  }
+
+  .families-names{
+    font-family:var(--font-script);
+    font-size:clamp(1.6rem,5.5vw,2.1rem);
+    color:var(--gold-deep);
+    text-align:center;
+    margin-bottom:22px;
+    line-height:1;
+  }
+
+  .rsvp-text{
+    font-family:var(--font-sans);
+    font-size:.6rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:2;
+    margin-bottom:0;
+  }
+
+  .rsvp-text a{
+    color:var(--ink);
+    text-decoration:none;
+  }
+
+  .rsvp-text a:hover{ text-decoration:underline; }
+
+  #stage.open .env-wrap{
+    opacity:0; pointer-events:none; transform:scale(.95);
+  }
+
+  #stage.open .env-flap{
+    transform:rotateX(-160deg) translateY(-8px);
+    opacity:0;
+  }
+
+  #stage.open .env-seal{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.4) rotate(25deg);
+    animation:none;
+  }
+
+  #stage.open .card{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+
+  @media (max-width:360px){
+    .card{ padding:36px 20px 28px; }
+    .event-time{ font-size:.56rem; }
+    .event-desc{ font-size:.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <div class="env-wrap" id="envBtn" role="button" tabindex="0" aria-label="Отвори позивницу">
+    <div class="env-box">
+      <div class="env-flap"></div>
+      <div class="env-seal"><span>К &amp; Б</span></div>
+    </div>
+    <span class="env-hint">Додирните да отворите позивницу</span>
+  </div>
+
+  <div class="card" id="card" aria-hidden="true">
+    <span class="corner-bl"></span>
+    <span class="corner-br"></span>
+
+    <svg class="leaves" width="90" height="80" viewBox="0 0 90 80" fill="none" aria-hidden="true">
+      <g transform="translate(45,72) rotate(-28)">
+        <path d="M0,-60 C18,-38 20,-10 0,18 C-20,-10 -18,-38 0,-60Z" fill="rgba(184,146,79,0.18)" stroke="#b8924f" stroke-width="1"/>
+        <path d="M0,-56 L0,14" stroke="#7a5b28" stroke-width="0.7" fill="none"/>
+        <path d="M0,-40 C10,-34 14,-24 10,-14" stroke="#7a5b28" stroke-width="0.5" fill="none"/>
+        <path d="M0,-40 C-10,-34 -14,-24 -10,-14" stroke="#7a5b28" stroke-width="0.5" fill="none"/>
+        <path d="M0,-22 C8,-16 10,-8 6,0" stroke="#7a5b28" stroke-width="0.5" fill="none"/>
+        <path d="M0,-22 C-8,-16 -10,-8 -6,0" stroke="#7a5b28" stroke-width="0.5" fill="none"/>
+      </g>
+      <g transform="translate(45,72) rotate(22)">
+        <path d="M0,-52 C16,-32 17,-8 0,16 C-16,-8 -15,-32 0,-52Z" fill="rgba(184,146,79,0.12)" stroke="#b8924f" stroke-width="1"/>
+        <path d="M0,-48 L0,12" stroke="#7a5b28" stroke-width="0.7" fill="none"/>
+        <path d="M0,-34 C9,-28 12,-18 8,-10" stroke="#7a5b28" stroke-width="0.5" fill="none"/>
+        <path d="M0,-34 C-9,-28 -12,-18 -8,-10" stroke="#7a5b28" stroke-width="0.5" fill="none"/>
+        <path d="M0,-18 C7,-12 8,-5 4,2" stroke="#7a5b28" stroke-width="0.5" fill="none"/>
+      </g>
+      <line x1="45" y1="72" x2="45" y2="80" stroke="#b8924f" stroke-width="1"/>
+    </svg>
+
+    <p class="eyebrow">Позивамо вас на наше венчање.</p>
+    <h1 class="names">Катарина и Бранко</h1>
+    <p class="date">30 &nbsp;|&nbsp; 08 &nbsp;|&nbsp; 2026</p>
+
+    <div class="icons-section">
+      <div class="icons-row">
+
+        <div class="icon-item">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#2c2416" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="18" x2="18" y2="24" stroke-width="1.2"/>
+            <line x1="15" y1="21" x2="21" y2="21" stroke-width="1.2"/>
+            <line x1="27" y1="12" x2="27" y2="16" stroke-width="1.2"/>
+            <line x1="25" y1="14" x2="29" y2="14" stroke-width="1.2"/>
+            <path d="M40 16 L44 21 L40 26 L36 21 Z" stroke-width="1.2"/>
+            <line x1="36" y1="21" x2="44" y2="21" stroke-width="0.8"/>
+            <path d="M54 16 C54 14.3 56.5 13 56.5 15 C56.5 13 59 14.3 59 16 C59 18 56.5 20 56.5 20 C56.5 20 54 18 54 16Z" stroke-width="1" fill="none"/>
+            <path d="M60 24 C60 22.8 61.8 22 61.8 23.6 C61.8 22 63.6 22.8 63.6 24 C63.6 25.4 61.8 26.8 61.8 26.8 C61.8 26.8 60 25.4 60 24Z" stroke-width="1" fill="none"/>
+            <circle cx="32" cy="46" r="13" stroke-width="2.8"/>
+            <circle cx="48" cy="46" r="13" stroke-width="2.8"/>
+            <path d="M22 64 C22 62.6 24 62 24 63.4 C24 62 26 62.6 26 64 C26 65.6 24 67 24 67 C24 67 22 65.6 22 64Z" stroke-width="1" fill="none"/>
+            <path d="M54 62 C54 60.6 56 60 56 61.4 C56 60 58 60.6 58 62 C58 63.6 56 65 56 65 C56 65 54 63.6 54 62Z" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+
+        <div class="icon-item">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#2c2416" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M26 12 C26 10.6 28 10 28 11.4 C28 10 30 10.6 30 12 C30 13.6 28 15 28 15 C28 15 26 13.6 26 12Z" stroke-width="1" fill="none"/>
+            <path d="M50 10 C50 8.6 52 8 52 9.4 C52 8 54 8.6 54 10 C54 11.6 52 13 52 13 C52 13 50 11.6 50 10Z" stroke-width="1" fill="none"/>
+            <line x1="40" y1="14" x2="40" y2="26" stroke-width="1.4"/>
+            <line x1="36" y1="18" x2="44" y2="18" stroke-width="1.4"/>
+            <path d="M40 26 L34 36 L46 36 Z" stroke-width="1.4"/>
+            <rect x="34" y="36" width="12" height="12" stroke-width="1.4"/>
+            <path d="M22 70 L22 46 L34 38 L46 38 L58 46 L58 70 Z" stroke-width="1.4"/>
+            <path d="M36 70 L36 58 Q40 54 44 58 L44 70" stroke-width="1.2"/>
+            <path d="M26 52 Q29 48 32 52" stroke-width="1"/>
+            <path d="M48 52 Q51 48 54 52" stroke-width="1"/>
+            <path d="M16 70 Q20 65 24 68 Q28 62 33 66 Q37 61 40 65 Q43 61 47 66 Q52 62 56 68 Q60 65 64 70" stroke-width="1.2" fill="none"/>
+          </svg>
+        </div>
+
+        <div class="icon-item">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#2c2416" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M36 10 C36 8.3 38.5 7.5 38.5 9.5 C38.5 7.5 41 8.3 41 10 C41 11.8 38.5 13.5 38.5 13.5 C38.5 13.5 36 11.8 36 10Z" stroke-width="1" fill="none"/>
+            <circle cx="27" cy="32" r="1.2" stroke-width="1"/>
+            <circle cx="31" cy="27" r="0.9" stroke-width="1"/>
+            <circle cx="24" cy="26" r="0.8" stroke-width="1"/>
+            <circle cx="53" cy="32" r="1.2" stroke-width="1"/>
+            <circle cx="49" cy="27" r="0.9" stroke-width="1"/>
+            <circle cx="56" cy="26" r="0.8" stroke-width="1"/>
+            <line x1="40" y1="14" x2="37" y2="18" stroke-width="1.3"/>
+            <line x1="40" y1="14" x2="43" y2="18" stroke-width="1.3"/>
+            <path d="M22 18 C20 32 26 42 34 44 L30 62 M20 62 L40 62" stroke-width="1.8"/>
+            <path d="M22 18 L36 18 C36 18 36 32 34 44" stroke-width="1.8"/>
+            <path d="M58 18 C60 32 54 42 46 44 L50 62 M40 62 L60 62" stroke-width="1.8"/>
+            <path d="M58 18 L44 18 C44 18 44 32 46 44" stroke-width="1.8"/>
+            <path d="M23 26 Q29 28 35 26" stroke-width="1"/>
+            <path d="M57 26 Q51 28 45 26" stroke-width="1"/>
+          </svg>
+        </div>
+
+      </div>
+
+      <div class="wave-wrap">
+        <svg viewBox="0 0 420 38" height="38" preserveAspectRatio="none">
+          <path d="M 0 28 Q 30 28 35 22 Q 40 16 50 22 Q 55 25 65 24 Q 90 22 100 28 Q 130 38 140 28 Q 165 18 180 26 Q 200 34 210 26 Q 220 18 240 26 Q 255 32 265 28 Q 280 22 290 28 Q 310 36 320 28 Q 350 18 360 26 Q 375 32 385 28 Q 400 24 420 28"
+          fill="none" stroke="#b8924f" stroke-width="1.3"/>
+          <circle cx="70" cy="24" r="3.5" fill="none" stroke="#b8924f" stroke-width="1.2"/>
+          <circle cx="210" cy="26" r="3.5" fill="none" stroke="#b8924f" stroke-width="1.2"/>
+          <circle cx="350" cy="26" r="3.5" fill="none" stroke="#b8924f" stroke-width="1.2"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="events-row">
+      <div class="event-col">
+        <span class="event-time">13.00 часова</span>
+        <span class="event-desc">Грађанско венчање,<br>општина у Ужицу</span>
+      </div>
+      <div class="event-col">
+        <span class="event-time">13.30 часова</span>
+        <span class="event-desc">Црквено венчање,<br>црква Светог Ђорђа</span>
+      </div>
+      <div class="event-col">
+        <span class="event-time">15.00 часова</span>
+        <span class="event-desc">Ресторан<br>„Хедонија"</span>
+        <a class="map-link" href="https://maps.app.goo.gl/ACpdU3APKn2dwuhu5?g_st=ic" target="_blank" rel="noopener">📍 Погледај локацију</a>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="families-label">С поштовањем, породице</p>
+    <p class="families-names">Милошевић и Гачић</p>
+
+    <p class="rsvp-text">
+      Молимо вас да нам свој долазак потврдите<br>
+      до 20. августа.<br>
+      Катарина: <a href="tel:0656363230">065/6363230</a>
+      &nbsp;&nbsp;
+      Бранко: <a href="tel:0614554327">061/4554327</a>
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+  var stage = document.getElementById('stage');
+  var btn   = document.getElementById('envBtn');
+  var card  = document.getElementById('card');
+
+  function open(){
+    stage.classList.add('open');
+    card.setAttribute('aria-hidden','false');
+    btn.setAttribute('aria-hidden','true');
+    btn.removeEventListener('click', open);
+    btn.removeEventListener('keydown', onKey);
+  }
+
+  function onKey(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); }
+  }
+
+  btn.addEventListener('click', open);
+  btn.addEventListener('keydown', onKey);
+</script>
+
+</body>
+</html>
